@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修魔賭神</title>
+    <style>
+        :root {
+            --bg-dark: #0d090e;
+            --card-bg: #18111c;
+            --blood-red: #d91e36;
+            --gold-accent: #e0a96d;
+            --text-main: #e8e0eb;
+            --text-muted: #9c8ca3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Microsoft JhengHei", sans-serif; }
+        body {
+            background: radial-gradient(circle at top, #24122b 0%, var(--bg-dark) 80%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: var(--card-bg);
+            border: 1px solid #3a2342;
+            box-shadow: 0 0 30px rgba(217, 30, 54, 0.25);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            padding: 26px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px rgba(217, 30, 54, 0.6);
+            font-size: 1.65rem;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .subtitle { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; }
+        .clock-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #2e1d36;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: var(--gold-accent);
+        }
+        .row-2 { display: flex; gap: 12px; }
+        .row-2 .form-group { flex: 1; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; color: #d0c2d6; font-size: 0.9rem; }
+        select, input {
+            width: 100%;
+            padding: 11px;
+            background: #0f0a12;
+            border: 1px solid #4a2c54;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            color-scheme: dark;
+        }
+        select:focus, input:focus { border-color: var(--blood-red); }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #a81327, #5e137a);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(217, 30, 54, 0.4);
+            margin-top: 6px;
+        }
+        button:hover { filter: brightness(1.15); }
+        button:active { transform: scale(0.98); }
+        .result-box {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: rgba(15, 10, 18, 0.85);
+            border-left: 4px solid var(--blood-red);
+            border-radius: 8px;
+        }
+        .gua-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #2e1d36;
+            padding-bottom: 8px;
+        }
+        .time-highlight {
+            background: rgba(217, 30, 54, 0.15);
+            border: 1px solid rgba(217, 30, 54, 0.4);
+            border-radius: 8px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+        .time-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .time-row:last-child { margin-bottom: 0; }
+        .time-label { color: var(--text-muted); font-size: 0.9rem; }
+        .time-val { font-size: 1.1rem; font-weight: bold; color: #ff5268; }
+        .best-time { font-size: 1.35rem; color: #ffd166; text-shadow: 0 0 8px rgba(255, 209, 102, 0.5); }
+        .desc-text { line-height: 1.6; font-size: 0.95rem; color: #dcd0e0; }
+        .tip-box {
+            background: rgba(106, 27, 154, 0.2);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #d8b4e8;
+            line-height: 1.55;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>修魔賭神</h1>
+    <div class="subtitle">單發凝晶・天時地利吉時測算</div>
+
+    <div class="clock-box" id="liveClock">正在感應天地煞氣...</div>
+
+    <div class="row-2">
+        <div class="form-group">
+            <label for="realm">當前魔道境界</label>
+            <select id="realm">
+                <option value="1">1. 凡人</option>
+                <option value="2">2. 煉氣</option>
+                <option value="3">3. 築基</option>
+                <option value="4">4. 結丹</option>
+                <option value="5">5. 元嬰</option>
+                <option value="6">6. 出竅</option>
+                <option value="7">7. 化神</option>
+                <option value="8" selected>8. 合體</option>
+                <option value="9">9. 洞虛</option>
+                <option value="10">10. 大乘</option>
+                <option value="11">11. 渡劫</option>
+                <option value="12">12. 人魔</option>
+                <option value="13">13. 赤魔</option>
+                <option value="14">14. 幽魔</option>
+                <option value="15">15. 冥魔</option>
+                <option value="16">16. 魔王</option>
+                <option value="17">17. 魔尊</option>
+                <option value="18">18. 魔皇</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="room">所在房號</label>
+            <input type="text" id="room" placeholder="例如：101">
+        </div>
+    </div>
+
+    <div class="row-2">
+        <div class="form-group">
+            <label for="power">當前戰力數值</label>
+            <input type="number" id="power" placeholder="例如：9999" min="1">
+        </div>
+        <div class="form-group">
+            <label for="targetTime">想點的時間（預設現在）</label>
+            <input type="time" id="targetTime">
+        </div>
+    </div>
+
+    <button onclick="divine()">起卦推演結晶時機</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="gua-title" id="guaTitle"></div>
+        <div class="desc-text" id="guaDesc"></div>
+        <div class="time-highlight">
+            <div class="time-row">
+                <span class="time-label">⏳ 氣場容錯範圍：</span>
+                <span class="time-val" id="timeRange"></span>
+            </div>
+            <div class="time-row">
+                <span class="time-label">🔥 最建議單發時刻：</span>
+                <span class="time-val best-time" id="bestTime"></span>
+            </div>
+        </div>
+        <div class="tip-box" id="actionTip"></div>
+    </div>
+</div>
+
+<script>
+    const realms = [
+        "", "凡人", "煉氣", "築基", "結丹", "元嬰", "出竅",
+        "化神", "合體", "洞虛", "大乘", "渡劫", "人魔",
+        "赤魔", "幽魔", "冥魔", "魔王", "魔尊", "魔皇"
+    ];
+
+    const demonGuas = [
+        { name: "【天火同人 變 離為火】烈焰焚天卦", desc: "此房煞氣純粹，魔火凝而不散！選定時段氣運正旺，極易一擊成晶。" },
+        { name: "【坎為水 變 水澤節】九幽寒淵卦", desc: "房內陰寒之氣沉澱，表面平靜實則暗藏鋒芒，抓準本命時刻點下成晶率極高。" },
+        { name: "【震為雷 變 雷火豐】天雷淬魔卦", desc: "雷霆萬鈞，霸道絕倫！此卦主破局，適合在煞氣最頂峰的那一分鐘果斷出手。" },
+        { name: "【地山謙 變 地火明夷】暗夜潛行卦", desc: "鋒芒內斂，氣運藏於幽冥之中。範圍內其他時間略顯平庸，務必死守「最建議時刻」再點。" },
+        { name: "【澤天夬 變 乾為天】破繭成魔卦", desc: "剛猛無匹，決斷之象！體內雜質已清，這發結晶阻力極低，可放手一搏。" },
+        { name: "【風水渙 變 天水訟】血海翻騰卦", desc: "當下房內氣場略微渙散，若直接點容易遭反噬。務必忍耐到吉時窗口再出手。" }
+    ];
+
+    function getShichen(hour) {
+        const shichen = ["子時(水)", "丑時(土)", "寅時(木)", "卯時(木)", "辰時(土)", "巳時(火)", "午時(火)", "未時(土)", "申時(金)", "酉時(金)", "戌時(土)", "亥時(水)"];
+        return shichen[Math.floor(((hour + 1) % 24) / 2)];
+    }
+
+    function formatTime(dateObj) {
+        return `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const str = now.toLocaleTimeString('zh-TW', { hour12: false });
+        document.getElementById('liveClock').innerText = `當前天時：${str} ｜ ${getShichen(now.getHours())}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 頁面載入時自動將「想點的時間」預設為當前時間
+    window.onload = () => {
+        document.getElementById('targetTime').value = formatTime(new Date());
+    };
+
+    function getRoomValue(roomStr) {
+        if (!roomStr) return 0;
+        let sum = 0;
+        for (let i = 0; i < roomStr.length; i++) {
+            sum += roomStr.charCodeAt(i);
+        }
+        return sum;
+    }
+
+    function divine() {
+        const realmIdx = parseInt(document.getElementById('realm').value);
+        const roomStr = document.getElementById('room').value.trim();
+        const powerStr = document.getElementById('power').value.trim();
+        const targetTimeStr = document.getElementById('targetTime').value;
+
+        if (!powerStr || isNaN(powerStr) || Number(powerStr) <= 0) {
+            alert("道友，請先輸入正確的當前戰力數值！");
+            return;
+        }
+
+        // 基準時間：若有填「想點的時間」則以此為基準，否則用現在時間
+        let baseDate = new Date();
+        if (targetTimeStr) {
+            const [th, tm] = targetTimeStr.split(':').map(Number);
+            baseDate.setHours(th, tm, 0, 0);
+            // 若設定的時間比現在早超過12小時（例如晚上11點算隔天凌晨1點），自動算隔天
+            if (baseDate.getTime() < Date.now() - 12 * 3600000) {
+                baseDate.setDate(baseDate.getDate() + 1);
+            }
+        }
+
+        const powerDigits = powerStr.split('').map(Number);
+        const digitSum = powerDigits.reduce((a, b) => a + b, 0);
+        const lastDigit = powerDigits[powerDigits.length - 1];
+        const roomVal = getRoomValue(roomStr);
+
+        const seed = baseDate.getHours() + Math.floor(baseDate.getMinutes() / 5) + realmIdx + digitSum + roomVal;
+        const gua = demonGuas[seed % demonGuas.length];
+
+        // 以「想點的時間」為基準，微調 0 ~ 5 分鐘作為煞氣聚攏窗口
+        const waitOffset = (digitSum + realmIdx + roomVal) % 5; 
+        const duration = (lastDigit % 3) + 3; 
+
+        const startTime = new Date(baseDate.getTime() + waitOffset * 60000);
+        const endTime = new Date(startTime.getTime() + duration * 60000);
+
+        const bestOffset = Math.floor(duration / 2) + (lastDigit % 2);
+        const bestMoment = new Date(startTime.getTime() + bestOffset * 60000);
+
+        const roomLabel = roomStr ? `【${roomStr} 房】` : "【無名秘境】";
+        const roomAdvice = roomStr 
+            ? `當前鎮守 ${roomStr} 房地脈，若此房連黑兩次，建議換房並重新輸入新房號推演。` 
+            : `未填寫房號，僅以天時戰力推算。`;
+
+        let stageAdvice = "";
+        if (realmIdx <= 6) {
+            stageAdvice = `【${realms[realmIdx]}期】根基穩固，容錯率較高。在 ${formatTime(startTime)}～${formatTime(endTime)} 之間點下即可，卡在 ${formatTime(bestMoment)} 最佳。${roomAdvice}`;
+        } else if (realmIdx <= 11) {
+            stageAdvice = `【${realms[realmIdx]}期】逆天改命關口，反噬極痛！死守 ${formatTime(bestMoment)} 整再點下這一發；點完進入冷卻後，記得更新最新戰力重新起卦。${roomAdvice}`;
+        } else {
+            stageAdvice = `【${realms[realmIdx]}】無上魔境，每次凝晶皆引動天劫！錯過 ${formatTime(bestMoment)} 寧可不點，務必精準卡秒出手。${roomAdvice}`;
+        }
+
+        document.getElementById('guaTitle').innerText = `${gua.name}（靈數：${digitSum % 9 || 9}）`;
+        document.getElementById('guaDesc').innerText = `${roomLabel}${realms[realmIdx]}・戰力 ${Number(powerStr).toLocaleString()}｜${gua.desc}`;
+        document.getElementById('timeRange').innerText = `${formatTime(startTime)} ～ ${formatTime(endTime)}`;
+        document.getElementById('bestTime').innerText = `${formatTime(bestMoment)} 整`;
+        document.getElementById('actionTip').innerHTML = `<strong>🩸 單發點晶心法：</strong><br>${stageAdvice}`;
+
+        document.getElementById('resultBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
